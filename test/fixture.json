@@ -1,0 +1,46 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "예시주식회사"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/company_news": {
+      "news": [
+        {
+          "title": "예시주식회사 신제품 공개"
+        }
+      ],
+      "cost": 20
+    },
+    "/rest/google_news_search": {
+      "results": [
+        {
+          "title": "예시주식회사 투자 유치"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "기업 뉴스 1건": "예시주식회사 신제품 공개",
+    "구글 뉴스 1건": "예시주식회사 투자 유치"
+  },
+  "expectedRows": [
+    {
+      "입력값": "예시주식회사",
+      "기업 뉴스 1건": "예시주식회사 신제품 공개",
+      "구글 뉴스 1건": "예시주식회사 투자 유치",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/company_news",
+    "/rest/google_news_search"
+  ],
+  "expectedFirstParams": {
+    "keyword": "예시주식회사",
+    "limit": "5"
+  }
+}

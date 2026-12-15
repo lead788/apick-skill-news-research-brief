@@ -1,0 +1,49 @@
+{
+  "id": "apick-skill-news-research-brief",
+  "bin": "skill-news-research-brief",
+  "title": "회사 뉴스 리서치 스킬",
+  "description": "회사명으로 기업 뉴스와 구글 뉴스를 함께 모아 이슈를 한 표로 보여 줍니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "co",
+      "endpoint": "/rest/company_news",
+      "params": {
+        "keyword": "{input}",
+        "limit": "5"
+      }
+    },
+    {
+      "id": "gg",
+      "endpoint": "/rest/google_news_search",
+      "params": {
+        "keyword": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "기업 뉴스 1건",
+      "path": [
+        "news.0.title",
+        "items.0.title"
+      ],
+      "step": "co",
+      "fmt": "cut:60"
+    },
+    {
+      "name": "구글 뉴스 1건",
+      "path": [
+        "results.0.title",
+        "items.0.title"
+      ],
+      "step": "gg",
+      "fmt": "cut:60"
+    }
+  ]
+}
